@@ -30,16 +30,3 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
-
-  # Модельный сервер в контейнере. Нужен на Linux, особенно с видеокартой.
-  # На macOS контейнер не видит видеоускоритель: запускайте Ollama на самом компьютере, см. docs/setup.md.
-  llm:
-    image: ollama/ollama:0.15.4
-    profiles: ["local-llm"]
-    volumes:
-      - ollama:/root/.ollama
-    ports:
-      - "11434:11434"
-
-volumes:
-  ollama:
